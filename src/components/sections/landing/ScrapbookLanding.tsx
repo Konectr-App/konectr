@@ -131,19 +131,19 @@ export function ScrapbookLanding() {
           <div className="lp-pile">
             <figure className="lp-pol">
               <div className="lp-photo">
-                <Image src="/images/email/friends-group.jpg" alt={t("polaroids.one.alt")} fill priority sizes="(min-width: 900px) 280px, 43vw" />
+                <Image src="/images/landing/pol-hike.jpg" alt={t("polaroids.one.alt")} fill priority sizes="(min-width: 900px) 280px, 43vw" />
               </div>
               <figcaption>{t("polaroids.one.caption")}</figcaption>
             </figure>
             <figure className="lp-pol">
               <div className="lp-photo">
-                <Image src="/images/homepage/hero.jpg" alt={t("polaroids.two.alt")} fill priority sizes="(min-width: 900px) 280px, 43vw" />
+                <Image src="/images/landing/pol-jump.jpg" alt={t("polaroids.two.alt")} fill priority sizes="(min-width: 900px) 280px, 43vw" />
               </div>
               <figcaption>{t("polaroids.two.caption")}</figcaption>
             </figure>
             <figure className="lp-pol">
               <div className="lp-photo">
-                <Image src="/images/activities/food.jpg" alt={t("polaroids.three.alt")} fill priority sizes="(min-width: 900px) 280px, 43vw" />
+                <Image src="/images/landing/pol-brunch.jpg" alt={t("polaroids.three.alt")} fill priority sizes="(min-width: 900px) 280px, 43vw" />
               </div>
               <figcaption>{t("polaroids.three.caption")}</figcaption>
             </figure>
