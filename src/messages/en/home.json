@@ -98,9 +98,9 @@
         "text": "Small enough that everyone gets a word in."
       },
       "women": {
-        "mark": "Women-only",
-        "rest": " plans",
-        "text": "Only women see and join them."
+        "mark": "Everyone",
+        "rest": " welcome",
+        "text": "Women can also start or join women-only plans."
       }
     },
     "end": {
