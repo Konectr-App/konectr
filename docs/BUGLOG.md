@@ -31,6 +31,26 @@ This file never holds status.
 
 ## Open
 
+### BUG-011 · Your week rows: show that people are joining (web RSVPs make plans look empty)
+- **Logged:** 2026-11-30 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, then delete it here**)
+- **Area:** mobile (latest 2.1 build), Nearby > Your week list
+- **Evidence:** two founder screenshots, 6:24 AM, account "Konectr"
+- **What happened:**
+  - Only some rows show who's going. "NEW PEOPLE, HOT TEA! · Tea Kadai @Brickfields" (Thu 6:00 PM) shows a face stack: photo + "S" + "+3" (founder circled it).
+  - Other plans show nothing on the right: "CHEERS FROM THE 57TH! · Marinis on 57" (Sat 9 PM), "KL CAR FREE SUNDAY! · DBKL Square" (Sun 7:30 AM), "Coffee · Muara Arts" (Sun 3 PM). Founder circled the empty space.
+  - Founder's read: those plans have people who joined from the web (`/a/[code]` RSVP); web guests aren't shown, so it looks like nobody is joining.
+- **Expected:** a mini indicator on every row that people are joining, counting app members + web RSVPs together.
+  - Tiny and right-aligned like the existing face stack: faces (photo or initials; web guests initials only) + "+N", or "4 going" when there are no faces.
+  - Nothing at 0. Same count as the plan page's "Who's going · X of Y".
+- **Likely causes:** the row reads `activity_participants` only and ignores active `web_rsvps`; or the stack hides itself when no participant has a photo; or seeded / Konectr Official plans are excluded from the participant query.
+- **Acceptance:**
+  - [ ] Every row with at least 1 other person shows the indicator; count = app members + active web RSVPs, matches the plan page.
+  - [ ] Web guests as initials only; blocked users excluded; viewer not counted among "others".
+  - [ ] Same indicator on Explore/area plan rows and the map preview (#739).
+  - [ ] Read-only SQL check on prod for the 4 plans above: app participants vs web RSVPs.
+- **Severity:** P2 (active plans look dead; hurts joins)
+- **Status:** Open
+
 ### BUG-010 · Nearby > Your plans: option to pin an activity when a day has several (feature request)
 - **Logged:** 2026-10-02
 - **Area:** mobile iOS (dark mode, seen 7:47)
