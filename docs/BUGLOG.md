@@ -31,34 +31,6 @@ This file never holds status.
 
 ## Open
 
-### BUG-012 · App icon badge stuck at "4" for ~2 months; no way to clear it (must fix before build 96 submission)
-- **Logged:** 2026-12-01 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, label P1 + release blocker for build 96, then delete it here**)
-- **Area:** mobile iOS (founder's iPhone, App Library screenshot), push + notifications
-- **What happened:** the Konectr app icon shows a red badge **4** and has done so for about 2 months. Opening the app, reading Notifications and chats, and even **deleting and reinstalling** the app do not clear it. Founder: "no clear indication of how to clear it. How is a user supposed to know and get things reset once the app is open."
-- **Why reinstall doesn't fix it:** iOS sets the icon badge from the `badge` value in each push payload. A reinstall clears the local badge, but the next push sets it straight back to the server's number. So the server keeps computing 4 from items the user can't see or can't mark read.
-- **Industry standard (iMessage, WhatsApp, Instagram, Slack):**
-  1. **Badge = what the user can see and clear in the app**: unread in-app notifications + unread chat messages (plan chats + DMs). Nothing else, never a hidden count.
-  2. **One server source of truth** (e.g. `get_unread_badge_count(user)`), used both for the push `badge` field and the in-app tab dots, so they always agree.
-  3. **The app resets the badge itself** on open/foreground and after anything is read: set the OS badge to the real unread count (`0` when all read). iOS: `setBadgeCount`; Android: clear delivered notifications / launcher badge.
-  4. **Reading clears it**: opening a chat marks its messages read; opening Notifications (or tapping a row) marks those read; "Mark all read" works and sets the badge to 0.
-  5. **Every unread item has a visible home**: tab dot or count on Chats / bell, so the user can find what the number refers to.
-  6. Items for deleted/ended plans, left chats, blocked users or archived chats **don't count** (or are auto-marked read).
-- **Likely causes to check:**
-  - Push `badge` computed from a table/query that includes rows not shown in the app (archived chats, chats of plans already left/ended, system messages, notifications filtered out of the list, Konectr Official broadcast rows).
-  - App never calls set-badge on launch/foreground, so the OS keeps the last push value.
-  - Server never recomputes after reads (badge only increments).
-  - Chats tab and bell show no unread marker for those 4 items, so there is no path to clear them.
-- **Acceptance:**
-  - [ ] Read-only SQL on prod for the founder's account: what makes up the 4, item by item.
-  - [ ] Push `badge` and in-app counts come from the same server function; tests for app + web-guest chats, notifications, archived/left/ended/blocked cases.
-  - [ ] App sets the OS badge to the true count on open, on foreground and after each read; 0 when all read (iOS + Android).
-  - [ ] "Mark all read" in Notifications clears the bell and the badge.
-  - [ ] Founder's phone: badge clears after opening the app and reading; stays clear after reinstall.
-  - [ ] One-off: recompute for all users at release so nobody keeps a stale number.
-- **Severity:** P1 (visible on every home screen, erodes trust, reported by founder for 2 months)
-- **Deadline:** fixed and device-checked **before build 96 is submitted**
-- **Status:** Open
-
 ### BUG-011 · Your week rows: show that people are joining (web RSVPs make plans look empty)
 - **Logged:** 2026-11-30 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, then delete it here**)
 - **Area:** mobile (latest 2.1 build), Nearby > Your week list
