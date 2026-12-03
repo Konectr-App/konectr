@@ -31,6 +31,28 @@ This file never holds status.
 
 ## Open
 
+### BUG-013 · Group created from a finished plan can't be undone, deleted or left
+- **Logged:** 2026-12-03 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, then delete it here**). Relates to 2.1 groups work (#598 server group invites, #599 app groups, #600 past plans / Do it again).
+- **Area:** mobile iOS, Chats > group created from a past plan
+- **Evidence:** founder screenshot, 10:14. Header **"Group Chat · 1 in · 3 invited"**, banner "Waiting for Pat, Syahirah +1", empty state "Start the chat · Say hi to everyone going". No menu, no settings; only back and an avatar.
+- **What happened:** founder created a group from a finished activity and **cannot delete it or undo it**. Invites already went to 3 people. One accidental tap creates a group and notifies others with no way back.
+- **Expected (industry pattern: WhatsApp, iMessage, Telegram, Instagram):**
+  1. **Confirm before creating**: "Start a group with Pat, Syahirah and 1 more? They'll get an invite." [Start group] [Cancel].
+  2. **Undo right after**: snackbar "Group created · Undo" for ~5-10 s; Undo deletes it and withdraws the invites (no push sent until the undo window ends, or a follow-up "cancelled" removes the invite).
+  3. **Group menu** (tap header or "…"): Group info, Rename (replace the generic "Group Chat" title), Add people, Mute, **Leave group**.
+  4. **Creator can delete** while nobody has accepted: "Delete group" removes it and cancels pending invites for everyone. After people have joined: creator can **Leave**; deleting for everyone needs a confirm ("This removes the chat for 2 people").
+  5. Invitees can **Decline**; a declined/expired invite disappears from their list.
+- **Acceptance:**
+  - [ ] Confirm sheet before creating a group from a past plan.
+  - [ ] Undo snackbar after creating; undo fully reverses (group, invites, notifications).
+  - [ ] Group menu with Rename, Leave, Delete (rules above), reachable from the header.
+  - [ ] Pending invites can be cancelled by the creator; invitees can decline.
+  - [ ] Server-side: delete/leave via RPC with membership checks; invite rows cleaned up; no orphan chat in anyone's list.
+  - [ ] Founder's accidental group from this screenshot can be removed once shipped.
+  - [ ] Analytics: group_created, group_create_undone, group_deleted, group_left (#473).
+- **Severity:** P1 (irreversible action that notifies other people)
+- **Status:** Open
+
 ### BUG-012 · App icon badge stuck at "4" for ~2 months; no way to clear it (must fix before build 96 submission)
 - **Logged:** 2026-12-01 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, label P1 + release blocker for build 96, then delete it here**)
 - **Area:** mobile iOS (founder's iPhone, App Library screenshot), push + notifications
