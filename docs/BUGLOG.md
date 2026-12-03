@@ -31,6 +31,31 @@ This file never holds status.
 
 ## Open
 
+### BUG-014 · Chats > People lists empty Direct chats with people I never messaged
+- **Logged:** 2026-12-03 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, then delete it here**). Check against #592 (`create_standalone_dm` lets any member open a DM with anyone).
+- **Area:** mobile iOS, Chats > People tab (account: Konectr Official)
+- **Evidence:** founder screenshot, 10:16. Under **DIRECT**: Syed, Joo, Tommy, Dev, Tamil, KOH JIA CHEN... every row "No messages yet". Under **GROUPS**: "NEW PEOPLE, HOT TEA! 🫖…" with "N" initial, also "No messages yet". Top row: Konectr line "We read every message."
+- **What happened:** founder: "I have never initiated chat with them." Direct chat rows exist for people with no message from either side, so the list fills with empty conversations and real chats get buried.
+- **Likely causes to check:**
+  - A DM thread is created as a side effect (opening a profile, Add to Circle, a Pulse "Say hi" button, a match, the plan crew sheet), not when the first message is sent.
+  - The other person created the thread (opened a DM with you) but never wrote; #592 says any member can do this through the API.
+  - The list query shows every `conversations` row the user is a member of, with no "has at least one message" filter.
+  - Circle members are being rendered as DM rows.
+- **Expected (industry pattern: WhatsApp, iMessage, Instagram):**
+  - A Direct chat **appears in the list only once a message exists**. Opening a compose screen or a profile creates nothing visible until the first message is sent.
+  - Empty threads created by someone else never show up for the recipient.
+  - Swipe to **delete / hide** a chat; it returns only if a new message arrives.
+  - Same rule for groups: an empty group shows only for its creator (with the invite state), not as "No messages yet" noise (see BUG-013).
+- **Acceptance:**
+  - [ ] Read-only SQL on prod: for the founder's account, which DM rows have zero messages, who created them and from which code path.
+  - [ ] List hides conversations with no messages (server-side filter in the list RPC).
+  - [ ] DM thread is created on first send, not on compose/profile open (or created hidden until then).
+  - [ ] Swipe to hide/delete in the People list.
+  - [ ] Ties in with #592 (lock down who can open a DM) so strangers can't spawn threads.
+  - [ ] One-off cleanup: hide existing empty DM threads for all users (migration shown before applying).
+- **Severity:** P2 (clutter, looks like spam, buries real chats)
+- **Status:** Open
+
 ### BUG-013 · Group created from a finished plan can't be undone, deleted or left
 - **Logged:** 2026-12-03 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, then delete it here**). Relates to 2.1 groups work (#598 server group invites, #599 app groups, #600 past plans / Do it again).
 - **Area:** mobile iOS, Chats > group created from a past plan
