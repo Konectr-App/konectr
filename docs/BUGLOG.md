@@ -31,6 +31,29 @@ This file never holds status.
 
 ## Open
 
+### BUG-015 · Console > Users: members show as "Anonymous" with a "?" avatar; possible duplicate account
+- **Logged:** 2026-12-07 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp with label area:console, then delete it here**). No member emails are recorded here on purpose (this file is in a repo); the founder's screenshot has them.
+- **Area:** admin console (konectr-analytics), Users list. Founder screenshot, Monday 7 Dec 2026, 8:16.
+- **What happened:**
+  - Two rows show the name **"Anonymous"** with a **"?"** avatar, although each has a real sign-in email and is a normal account (Activities 0). Founder circled both.
+  - The second "Anonymous" row's email is almost identical to the email of the member just above it ("Zizie Normi"), one letter different. Founder struck through the named row's email and circled the Anonymous one: likely **the same person with two accounts** (one finished sign-up, one abandoned or created with a typo email).
+  - A "Deleted" member (red pill) is still listed among active users.
+- **Likely causes to check:**
+  - "Anonymous" = profile with no first name: sign-up stopped after the email/code step, before "About you". The console falls back to "Anonymous" instead of saying what happened.
+  - Sign-up lets a second account be created for the same person (new email, typo) with no duplicate check (same phone? same device?).
+- **Expected:**
+  - Console never says "Anonymous" for a real account: show "No name yet" plus a status chip, e.g. **"Sign-up incomplete · stopped at: About you"**, and the sign-up date.
+  - Filter / sort: Complete, Incomplete, Deleted; Deleted rows hidden by default.
+  - **Possible duplicates** flagged (same phone, same device, near-identical email) with a merge or delete action for admins.
+  - App side: incomplete sign-ups get a nudge to finish (ties to #452 sign-up flow and #757 first-run step); consider auto-cleaning accounts that never finished after N days (founder to decide).
+- **Acceptance:**
+  - [ ] No "Anonymous" label in the console; incomplete accounts show their status and last step reached.
+  - [ ] Incomplete / Deleted filters; Deleted hidden by default.
+  - [ ] Duplicate-account detection (read-only first: count how many pairs exist on prod).
+  - [ ] Decide what happens to the two accounts in the screenshot (merge or delete the unused one) with the member's consent.
+- **Severity:** P3 (admin data quality; real signal of sign-up drop-off and duplicate accounts)
+- **Status:** Open
+
 ### BUG-014 · Chats > People lists empty Direct chats with people I never messaged
 - **Logged:** 2026-12-03 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, then delete it here**). Check against #592 (`create_standalone_dm` lets any member open a DM with anyone).
 - **Area:** mobile iOS, Chats > People tab (account: Konectr Official)
