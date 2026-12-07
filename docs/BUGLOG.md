@@ -31,6 +31,36 @@ This file never holds status.
 
 ## Open
 
+### BUG-016 · Feature: saved replies in chat + saved plan text, subtle and minimal
+- **Logged:** 2026-12-07 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, label feature, then delete it here**)
+- **Area:** mobile, chat composer + create sheet "Here for..." note
+- **Founder ask:** "saved replies and activity text, subtle minimal options".
+- **Why:** the founder (and active starters) type the same things again and again: chat lines like "Table's booked under Konectr Circle", "I'm at the entrance, orange cap", and long plan notes with venue tips, parking, "first time? start here" (see the Tea Kadai and bowling notes in earlier reports). Retyping is slow and error-prone on a phone.
+
+**1. Saved replies (chat)**
+- The existing quick chips row above the composer ("On my way", "Running 5 min late", ...) gets the user's own saved replies at the end, plus a small **"+"** chip to add one.
+- Save from a sent message too: long-press your own message -> **Save as reply**.
+- Manage in one small sheet (long-press a chip -> Edit / Delete; drag to reorder). Limit ~10, 200 chars each.
+- Tapping a saved reply **fills the composer** (doesn't send), so it can be tweaked first.
+- Private to the user; synced across devices.
+
+**2. Saved plan text (create sheet / "Here for...")**
+- In the note editor, a quiet **"Use saved"** text button opens the user's saved notes (title + first line); tap to insert.
+- **"Save this note"** option after writing one; editable, max ~5 saved notes, 1000 chars (the note limit).
+- Optional: "Do it again" (#600) pre-fills the last note automatically, so saved notes matter most for new plans.
+
+**Minimal rules:** no new screens in the main flow, no onboarding about it, hidden until the user saves their first item (then the chip / "Use saved" appear). Works in plan chats, DMs, groups, and the web chat panel later (not required now).
+
+- **Acceptance:**
+  - [ ] Add / edit / delete / reorder saved replies; tap inserts into the composer.
+  - [ ] Long-press own message -> Save as reply.
+  - [ ] Save / use / delete saved plan notes in the "Here for..." editor.
+  - [ ] Stored server-side per user (RLS: owner only); synced across devices.
+  - [ ] Nothing new visible until the first item is saved.
+  - [ ] Analytics: saved_reply_created, saved_reply_used, saved_note_created, saved_note_used (#473).
+- **Priority:** founder feature request; slot with the chat composer work (#511, #576)
+- **Status:** Open
+
 ### BUG-015 · No "Anonymous" members: first name mandatory (blocker for build 97); console shows "Anonymous" + a likely duplicate account
 - **Logged:** 2026-12-07 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp with label area:console, then delete it here**). No member emails are recorded here on purpose (this file is in a repo); the founder's screenshot has them.
 - **Area:** admin console (konectr-analytics), Users list. Founder screenshot, Monday 7 Dec 2026, 8:16.
