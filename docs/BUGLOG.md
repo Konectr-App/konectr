@@ -31,7 +31,7 @@ This file never holds status.
 
 ## Open
 
-### BUG-015 · Console > Users: members show as "Anonymous" with a "?" avatar; possible duplicate account
+### BUG-015 · No "Anonymous" members: first name mandatory (blocker for build 97); console shows "Anonymous" + a likely duplicate account
 - **Logged:** 2026-12-07 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp with label area:console, then delete it here**). No member emails are recorded here on purpose (this file is in a repo); the founder's screenshot has them.
 - **Area:** admin console (konectr-analytics), Users list. Founder screenshot, Monday 7 Dec 2026, 8:16.
 - **What happened:**
@@ -51,7 +51,13 @@ This file never holds status.
   - [ ] Incomplete / Deleted filters; Deleted hidden by default.
   - [ ] Duplicate-account detection (read-only first: count how many pairs exist on prod).
   - [ ] Decide what happens to the two accounts in the screenshot (merge or delete the unused one) with the member's consent.
-- **Severity:** P3 (admin data quality; real signal of sign-up drop-off and duplicate accounts)
+- **Founder decision (2026-12-07): build 97 ships with no "Anonymous" anywhere. A first name is mandatory.**
+  - **New sign-ups:** no account becomes usable without a first name. The name step can't be skipped; the server rejects finishing sign-up (and any join, chat, plan or Pulse action) while `first_name` is empty. Enforce in the database too (check constraint or a guard in the "complete profile" RPC), not only in the app.
+  - **Existing nameless accounts:** on next app open, a full-screen "What's your first name?" step appears before anything else and can't be dismissed. Read-only count on prod first: how many accounts have no first name, and whether any are in plans or chats.
+  - **Display fallback while old builds are still out:** never "Anonymous" -- show "New member" in the app and "No name yet · sign-up incomplete" in the console.
+  - **Validation:** 1-30 characters, letters (any script), spaces, hyphens and apostrophes; trimmed; no emails, phone numbers or links as names.
+  - Web RSVP already requires a name; keep it.
+- **Severity:** P1 -- **release blocker for build 97**
 - **Status:** Open
 
 ### BUG-014 · Chats > People lists empty Direct chats with people I never messaged
