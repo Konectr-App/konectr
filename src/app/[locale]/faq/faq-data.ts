@@ -150,7 +150,9 @@ export const faqCategories: FAQCategory[] = [
       },
       {
         question: "Can I remain anonymous?",
-        answer: "Your full name, phone and email are never shared, and plans show a venue, never your position. You only share your location in a chat if you choose to, and only for 15 minutes. You control your display name, photos, and bio. Chat stays in-app."
+        // #974 POLICYCHAT B, Dev's yes ~18:50 KL 2026-12-09 (A, the 15-minute promise built in the app, is 98).
+        // Was: "…You only share your location in a chat if you choose to, and only for 15 minutes.…"
+        answer: "Your full name, phone and email are never shared, and plans show a venue, never your position. You only share your location in a chat if you choose to: a one-time pin, or a live location for up to 15 minutes. What you share stays in that chat like a message. You control your display name, photos, and bio. Chat stays in-app."
       },
       {
         question: "Is my data safe?",

@@ -265,6 +265,8 @@ Ready to find your coffee crew?
 
 // Blog post 7: Safety First
 export const safetyFirst: BlogPostFull = {
+  // #974 POLICYCHAT B, Dev's yes ~18:50 KL 2026-12-09 (A, the 15-minute promise built in the app, is 98).
+  // In content below, "Tell a Friend". Was: "…share your location with the group for 15 minutes, if you choose to."
   slug: "safety-first",
   title: "Safety First: How We Keep Our Community Safe",
   excerpt:
@@ -295,7 +297,7 @@ We encourage complete profiles so you know who you're meeting before you meet.
 All Konectr meetups happen at public venues – cafes, parks, gyms, restaurants. Never private locations.
 
 ### Tell a Friend
-Tell a friend where you'll be before you go. In a plan's chat you can also share your location with the group for 15 minutes, if you choose to.
+Tell a friend where you'll be before you go. In a plan's chat you can also share your location with the group, as a one-time pin or live for up to 15 minutes, if you choose to. What you share stays in that chat like a message.
 
 ## Community Standards
 

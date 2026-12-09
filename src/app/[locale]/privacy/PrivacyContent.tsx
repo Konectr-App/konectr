@@ -63,9 +63,15 @@ const sections = [
         category: "Location Data",
         icon: "📍",
         items: [
-          "Your precise location while the app is open, used on your device to find plans within 5 km of you — plans show a venue, never your position",
+          // #973 POLICYLOC A, Dev's yes ~18:50 KL 2026-12-09. Was: "…used on your device to find plans within 5 km of you…". The app
+          // sends the point to get_explore_venues, get_explore_areas, get_captain_plans, get_crew_plans,
+          // get_city_leaderboard, get_activation_steps, get_quick_picks_by_vibe and find_and_join_pulse (none stores it,
+          // baseline 2026-12-09), and to the venue-search edge function as a Google Places bias.
+          "Your precise location while the app is open, sent to our servers each time the app looks for plans, places or leaderboards near you, and to Google Places when you search for a venue. It is used for that request and not stored — plans show a venue, never your position",
           "Your city, so we show you the right area",
-          "A location you choose to share in a chat (visible to that chat for 15 minutes)",
+          // #974 POLICYCHAT B, Dev's yes ~18:50 KL 2026-12-09 (A, the 15-minute promise built in the app, is 98).
+          // Was: "A location you choose to share in a chat (visible to that chat for 15 minutes)"
+          "A location you choose to share in a chat: a one-time pin stays in that chat like a message; a live location updates for up to 15 minutes, and the chat keeps its last spot",
           "Your location at the moment you confirm a meetup, used only to verify attendance",
         ],
       },
@@ -85,6 +91,8 @@ const sections = [
           "On the day of a plan (optional): a nod you send to someone on it, and whether you tapped I'm here or Running late",
           "Group invites you send, and your answers to the ones you get",
           "Messages you send to Konectr with Message Konectr",
+          // #902 (POLICY, Dev 2026-12-09). Table: person_notes.
+          "Private notes you write on someone's profile (optional)",
         ],
       },
       {
@@ -171,11 +179,20 @@ const sections = [
         content:
           "Your pinned photos and prompt answers are shown to people in your Circle, your matches and anyone who has joined a plan with you, never to someone you have blocked. If you turn on \"Show photos & prompts to everyone\" in Privacy Settings, every signed-in Konectr member can see them. Location data is stripped from pinned photos. If we hide one after a report, it stays visible to you with a notice. You can remove them at any time, and they are deleted with your account.",
       },
+      // #902 (POLICY, Dev 2026-12-09). Day 30 deletes notes both ways (GONE A); the export lists the author's own.
+      {
+        subtitle: "Private notes",
+        content:
+          "You can keep a private note on another member's profile. Only you can see it. The person isn't told, and nothing about it shows on their profile or anywhere else in Konectr. Notes are stored on our servers and are not end-to-end encrypted. Konectr has no tool that shows them to our team, and we would read one only if the law required it. You can read or delete a note from that person's profile, and your data export lists every note you wrote.",
+      },
       {
         subtitle: "We NEVER Share",
         bullets: [
           "Your phone number",
-          "Your exact location",
+          // #974 POLICYCHAT B, Dev's yes ~18:50 KL 2026-12-09 (A, the 15-minute promise built in the app, is 98).
+          // Was: "Your exact location" (the point goes to chat members you share it with, and to Google Places as a
+          // search bias, see the Location Data list).
+          "Your exact location with other members, unless you share it in a chat yourself",
           "Your private messages with others",
           "Your personal contact information",
         ],
@@ -183,7 +200,7 @@ const sections = [
       {
         subtitle: "Service Providers",
         content:
-          "We work with these service providers, each of which processes data only to perform its function for us: Supabase (database, authentication and file storage, hosted in Singapore); Firebase Cloud Messaging and Firebase Crashlytics (push delivery and crash reports); PostHog (first-party product analytics and masked session recordings, hosted in the United States); Brevo (transactional and lifecycle email); Mapbox (map display and reverse geocoding — the map SDK on your device may send anonymised usage telemetry to Mapbox); Google Places (venue search and venue photos); and Google ML Kit (on-device translation model downloads). None of them may use your data for their own purposes.",
+          "We work with these service providers, each of which processes data only to perform its function for us: Supabase (database, authentication and file storage, hosted in Singapore); Firebase Cloud Messaging and Firebase Crashlytics (push delivery and crash reports); Firebase App Check, with Apple DeviceCheck or Google Play Integrity (checking that sign-in and code requests come from the real Konectr app); PostHog (first-party product analytics and masked session recordings, hosted in the United States); Brevo (transactional and lifecycle email); Mapbox (map display and reverse geocoding — the map SDK on your device may send anonymised usage telemetry to Mapbox); Google Places (venue search and venue photos); and Google ML Kit (on-device translation model downloads). None of them may use your data for their own purposes.",
       },
     ],
   },
@@ -232,7 +249,10 @@ const sections = [
       },
       {
         icon: "🗑️",
-        text: "A location you share in a chat expires after 15 minutes; any coordinates we hold are erased when your account is deleted",
+        // #974 POLICYCHAT B, Dev's yes ~18:50 KL 2026-12-09 (A, the 15-minute promise built in the app, is 98).
+        // Was: "A location you share in a chat expires after 15 minutes; any coordinates we hold are erased when your
+        // account is deleted"
+        text: "A location you share in a chat stays in that chat like a message (a live one stops updating after 15 minutes and keeps its last spot); the coordinates are erased when your account is deleted",
       },
       {
         icon: "⚙️",
@@ -282,6 +302,11 @@ const sections = [
     // period is a commitment under PDPA 2010 — do not state one here unless a
     // mechanism enforces it AND you have confirmed that mechanism has actually
     // run. See docs/ACCOUNT_DELETION_DESIGN.md.
+    // #902 (POLICY): the policy's first backup sentence. It rests on the mobile repo's docs/DR_RUNBOOK.md (nightly
+    // dumps kept 35 daily plus 12 monthly); #965 owns capping the local pre-change dumps at 12 months.
+    content: [
+      "Deleted data, including private notes, can stay in our backup copies for up to about a year, until those copies are deleted in turn. We keep backups only to recover from a failure, and we don't restore deleted data from them for any other reason.",
+    ],
     retentionItems: [
       { data: "Active accounts", period: "Retained while your account is open" },
       {
@@ -300,7 +325,10 @@ const sections = [
       },
       {
         data: "Location data",
-        period: "Chat location shares expire after 15 minutes. Meetup-confirmation coordinates are kept while your account is open and erased on deletion",
+        // #974 POLICYCHAT B, Dev's yes ~18:50 KL 2026-12-09 (A, the 15-minute promise built in the app, is 98).
+        // Was: "Chat location shares expire after 15 minutes. Meetup-confirmation coordinates are kept while your
+        // account is open and erased on deletion"
+        period: "Chat location shares stay with the message, a live share's last spot included, and their coordinates are erased when you delete your account. Meetup-confirmation coordinates are kept while your account is open and erased on deletion",
       },
       {
         data: "Alerts you turn on",
@@ -312,6 +340,12 @@ const sections = [
         data: "Nods, I'm here marks and group invites",
         period:
           "Kept while your account is open. Erased with your account, sent or received, and any push about them that hasn't gone out is cancelled. Your data export lists them",
+      },
+      // #902: process_account_deletions deletes person_notes where author_id or subject_id is the account.
+      {
+        data: "Private notes",
+        period:
+          "Kept until you delete the note. Erased with your account, or with the account of the person it is about",
       },
       {
         data: "Crash logs",
@@ -389,7 +423,7 @@ export function PrivacyContent() {
       <section className="pt-12 pb-4">
         <div className="max-w-4xl mx-auto px-6">
           <p className="text-muted-foreground text-sm">
-            Last Updated: November 16, 2026 &middot; Effective Date: December 10,
+            Last Updated: December 9, 2026 &middot; Effective Date: December 10,
             2025
           </p>
         </div>
