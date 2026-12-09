@@ -31,6 +31,32 @@ This file never holds status.
 
 ## Open
 
+### BUG-020 · Plan page is one long scroll: the full note pushes everything else down (must ship in build 99)
+- **Logged:** 2026-12-09 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, release blocker for build 99, then delete it here**)
+- **Area:** mobile iOS, plan page (founder's own plan)
+- **Evidence:** founder screen recording, 6:01 PM, 5.7 s: plan **"Paintball · Mudtrekker Paintball Park Parking"** (Sat 19 Dec, 11:00 AM-1:00 PM, 21 km, Who's going 1 of 20). Founder: "long scroll of too much info".
+- **What the recording shows (top to bottom):**
+  1. Cover, title, date/time/distance, Directions / Add to calendar, Who's going (1 + 5 open circles).
+  2. The **entire "Here for..." note, unclipped**, about 40 lines: title line, pitch, video link, date, time, full venue address, price, a "Notes" list (dress code, pellets, lunch, carpool, RSVP and payment instructions with bank details, reminders).
+  3. Only after all of that: "You started this", **Change cover · Reposition**, **Free / Paid** toggle, "Paid · RM 100", **LINKS** (Mudtrekker, Add link), and **Plan chat · No messages yet** at the very bottom.
+- **Why it's a problem:** the things people act on (who's going, Join / chat, links, starter controls) are buried under a wall of text; much of the note repeats what the header already shows (date, time, venue, price).
+- **Expected:**
+  1. **Note collapsed** to ~4 lines with **"Read more"**, opening the full note in a sheet (with tappable links per #494).
+  2. **Key facts once, in structured rows** near the top: When, Where (with Directions), Price ("RM 100 · paid"), Links. The note is for the extra detail only.
+  3. **Plan chat entry near the top** (under Who's going), not at the end of the page.
+  4. **Starter-only controls** (Change cover, Reposition, Free/Paid, Add link) move into an **Edit plan** sheet from the "..." menu or an Edit button, instead of sitting inline on the page every visitor scrolls past.
+  5. Page height for a typical plan fits in ~1.5 screens.
+- **Privacy note for the fix session:** starters put payment details (bank account numbers) in notes, and the note also shows on the public web share page. Consider showing the note's payment section only to people who joined, or a "Payment details" field visible to members only (founder to decide).
+- **Acceptance:**
+  - [ ] Note collapsed with Read more; full note in a sheet.
+  - [ ] Structured When / Where / Price / Links rows; no duplicated facts in view.
+  - [ ] Plan chat entry above the fold for members.
+  - [ ] Starter controls behind Edit plan; visitors never see them.
+  - [ ] Same layout on web `/a/[code]` for the note (collapsed + Read more).
+  - [ ] Before/after screenshots of this paintball plan in the PR.
+- **Severity:** P1 -- **release blocker for build 99** (founder, 2026-12-09)
+- **Status:** Open
+
 ### BUG-019 · "Your plans": separate horizontal scroll for the date strip and the plans list
 - **Logged:** 2026-12-09 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, release blocker for build 98, then delete it here**). Related: capture log BUG-005 / This Week swipe.
 - **Area:** mobile iOS, "Your plans" screen (filters Upcoming / Today / This weekend / N...; week strip M-S 7-13 with dots; selected Sun 13 Dec; list "Sunday 13 Dec · Weekend late lunch · Lot 10 Hutong · 1:00-3:00 PM")
