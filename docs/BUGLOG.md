@@ -31,6 +31,34 @@ This file never holds status.
 
 ## Open
 
+### BUG-017 · Plan drafts are lost when the app closes -- auto-save drafts on device (must ship in build 98)
+- **Logged:** 2026-12-09 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, release blocker for build 98, then delete it here**)
+- **Area:** mobile, create sheet (2.1 "I'm up for...") and "Here for..." note editor
+- **What happened:** founder writes a full plan (activity, place, time, long note) but closes the app or gets pulled away before posting. Reopening starts from blank; everything is lost.
+- **Requested (founder):** keep unfinished plans as **drafts**, stored on the device (local storage / cache), with a place to find them.
+
+**Behaviour**
+1. **Auto-save while typing**: every change to the create sheet (activity, venue, date/time, spots, note, cover, tags, Circle broadcast choice) is saved locally, debounced ~1 s, and on app background / sheet close. No "Save draft" button needed.
+2. **Resume prompt**: opening the create sheet with a draft present shows a quiet banner "Continue your draft · Cafe hopping, Sat 10 AM" [Continue] [Start fresh]. Start fresh keeps the old draft in the list (not deleted).
+3. **Drafts list**: a small "Drafts (2)" entry in the create sheet (and on the Plans tab of Chats / "Your week" if there's room) showing title, place, time, last edited. Swipe to delete. Max ~10 drafts; oldest dropped after 30 days.
+4. **Posting clears it**: a successfully posted plan removes its draft. A failed post (no network) keeps the draft and says so.
+5. **Stale times**: if a draft's date/time has passed, show "Time has passed, pick a new time" instead of posting into the past (see #740).
+6. **Device-only**: drafts live in local storage on the device (e.g. Hive / shared_preferences / sqflite), per signed-in user; cleared on sign-out and account deletion. No server writes until posted. (Founder asked for device storage; cross-device sync is not needed.)
+7. Same auto-save for long text elsewhere where loss hurts: the "Here for..." editor (part of the plan), withdraw note, feedback form.
+
+**Minimal UI:** nothing new appears unless a draft exists.
+
+- **Acceptance:**
+  - [ ] Kill the app mid-plan (swipe away, force quit, crash, phone restart) -> reopen -> draft restored with every field.
+  - [ ] Resume banner + Drafts list; delete a draft; post clears it; failed post keeps it.
+  - [ ] Past-time drafts can't post without a new time.
+  - [ ] Drafts scoped to the signed-in user; cleared on sign-out / account deletion.
+  - [ ] Works offline; no server traffic for drafts.
+  - [ ] Unit tests for save/restore of every field; device test on iOS + Android.
+  - [ ] Analytics: plan_draft_restored, plan_draft_posted, plan_draft_discarded (#473).
+- **Severity:** P1 -- **release blocker for build 98**
+- **Status:** Open
+
 ### BUG-016 · Feature: saved replies in chat + saved plan text, subtle and minimal
 - **Logged:** 2026-12-07 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, label feature, then delete it here**)
 - **Area:** mobile, chat composer + create sheet "Here for..." note
