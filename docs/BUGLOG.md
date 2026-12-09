@@ -32,7 +32,7 @@ This file never holds status.
 ## Open
 
 ### BUG-019 · "Your plans": separate horizontal scroll for the date strip and the plans list
-- **Logged:** 2026-12-09 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, then delete it here**). Related: capture log BUG-005 / This Week swipe.
+- **Logged:** 2026-12-09 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, release blocker for build 98, then delete it here**). Related: capture log BUG-005 / This Week swipe.
 - **Area:** mobile iOS, "Your plans" screen (filters Upcoming / Today / This weekend / N...; week strip M-S 7-13 with dots; selected Sun 13 Dec; list "Sunday 13 Dec · Weekend late lunch · Lot 10 Hutong · 1:00-3:00 PM")
 - **Evidence:** founder screenshot, 5:59, with left/right arrows drawn under the date strip.
 - **Founder ask:**
@@ -52,7 +52,7 @@ This file never holds status.
   - [ ] Empty-day state with Start a plan.
   - [ ] Filter chips (Today, This weekend...) still work and move the selection accordingly.
   - [ ] Smooth on a mid-range Android; works with VoiceOver (strip days are buttons; list announces the day).
-- **Severity:** P2 (UX)
+- **Severity:** P1 -- **release blocker for build 98** (founder, 2026-12-09)
 - **Status:** Open
 
 ### BUG-018 · Plan cover: can't reposition (drag/crop) the photo after choosing it
