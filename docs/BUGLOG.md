@@ -31,6 +31,23 @@ This file never holds status.
 
 ## Open
 
+### BUG-018 · Plan cover: can't reposition (drag/crop) the photo after choosing it
+- **Logged:** 2026-12-09 (GitHub issues unreachable from the capture session). **Don't open a new issue: add this as a comment on #825** (plan cover full-screen viewer + "drag to reposition / focal point" in the cover picker, recommended there on 2026-11-27), then delete it here.
+- **Area:** mobile, plan page > change cover (ring_kit cover editor)
+- **What happened:** founder: "cannot reposition cover". After picking a cover image there is no way to move it, so the header crop shows whatever the centre crop gives (posters lose their text; faces get cut).
+- **Expected:**
+  - After picking (and when editing an existing cover): a crop screen showing **exactly the header frame**; drag to move, pinch to zoom; Save / Cancel.
+  - Stored as a focal point / crop rect with the cover (not a re-uploaded cropped file), so the full image stays available for the full-screen viewer (#825).
+  - Every surface that shows the cover uses the same focal point (Your week cards, map preview, chat header, web `/a/[code]` hero and `og:image`; one shared rule per #736).
+  - "Reposition" option on an existing cover without re-uploading.
+- **Acceptance:**
+  - [ ] Drag + pinch crop on iOS and Android; result matches the plan page header exactly.
+  - [ ] Focal point saved server-side; migration shown before applying.
+  - [ ] All cover surfaces (app + web) honour it.
+  - [ ] Reposition existing cover without re-upload.
+- **Severity:** P2 (with #825 and #736)
+- **Status:** Open
+
 ### BUG-017 · Plan drafts are lost when the app closes -- auto-save drafts on device (must ship in build 98)
 - **Logged:** 2026-12-09 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, release blocker for build 98, then delete it here**)
 - **Area:** mobile, create sheet (2.1 "I'm up for...") and "Here for..." note editor
