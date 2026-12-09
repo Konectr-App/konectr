@@ -31,6 +31,30 @@ This file never holds status.
 
 ## Open
 
+### BUG-019 · "Your plans": separate horizontal scroll for the date strip and the plans list
+- **Logged:** 2026-12-09 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, then delete it here**). Related: capture log BUG-005 / This Week swipe.
+- **Area:** mobile iOS, "Your plans" screen (filters Upcoming / Today / This weekend / N...; week strip M-S 7-13 with dots; selected Sun 13 Dec; list "Sunday 13 Dec · Weekend late lunch · Lot 10 Hutong · 1:00-3:00 PM")
+- **Evidence:** founder screenshot, 5:59, with left/right arrows drawn under the date strip.
+- **Founder ask:**
+  > Scroll horizontally on the date strip and the plans section separately. Smooth scroll on the dates to stop at what I want; once I select the date, its plans show. The horizontal scroll on plans is just next day.
+- **Requested behaviour:**
+  1. **Date strip = free, smooth scroll** (not locked to Mon-Sun weeks). Momentum scroll through past and future days, snapping to day cells, stopping wherever the finger stops. Scrolling the strip does **not** change the selected day.
+  2. **Tap a date** -> it becomes selected and the list below shows that day's plans.
+  3. **Plans list = swipe left/right for next/previous day**, one day per swipe (paged). The strip follows: the selected circle moves and the strip auto-scrolls to keep it in view.
+  4. Today keeps its outline ring; selected day = filled circle (as now); dots under each day keep showing how many plans (orange for days you're in, as now).
+  5. Empty day after a swipe: short "Nothing on Thu 10 Dec" + "Start a plan" (not a blank page).
+  6. The calendar icon (top right) still opens the month view for jumping far ahead.
+  7. Gestures don't fight: vertical scroll of the list still works; horizontal swipe on the list only pages days; the iOS back-swipe edge still goes back.
+- **Acceptance:**
+  - [ ] Strip scrolls freely with momentum across weeks; selection unchanged until a tap.
+  - [ ] Tap date -> list shows that day.
+  - [ ] Swipe list -> next/previous day; strip selection and position follow.
+  - [ ] Empty-day state with Start a plan.
+  - [ ] Filter chips (Today, This weekend...) still work and move the selection accordingly.
+  - [ ] Smooth on a mid-range Android; works with VoiceOver (strip days are buttons; list announces the day).
+- **Severity:** P2 (UX)
+- **Status:** Open
+
 ### BUG-018 · Plan cover: can't reposition (drag/crop) the photo after choosing it
 - **Logged:** 2026-12-09 (GitHub issues unreachable from the capture session). **Don't open a new issue: add this as a comment on #825** (plan cover full-screen viewer + "drag to reposition / focal point" in the cover picker, recommended there on 2026-11-27), then delete it here.
 - **Area:** mobile, plan page > change cover (ring_kit cover editor)
