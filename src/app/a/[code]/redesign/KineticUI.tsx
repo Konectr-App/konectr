@@ -439,6 +439,8 @@ export function PlanLinks({ links }: { links: PlanLink[] }) {
 }
 
 // The in-app "Here for…" purpose (merged title+details field): 2-line preview + expand.
+// data-nosnippet keeps the note out of search results; people on the page still read it.
+// Google reads it only on a div, span or section, so it sits on the row, not the <p>.
 export function HereFor({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   return (
@@ -446,7 +448,7 @@ export function HereFor({ text }: { text: string }) {
       <div className="flex items-center gap-2 font-[family-name:var(--font-heading)] font-extrabold text-[13px] text-[#E6693F]">
         <span className="text-[15px]">🎯</span> Here for…
       </div>
-      <div className="flex items-end gap-3 mt-[9px]">
+      <div data-nosnippet className="flex items-end gap-3 mt-[9px]">
         <p
           className="flex-1 min-w-0 text-[14.5px] leading-[1.5] text-[#1F1F1F] whitespace-pre-line break-words"
           style={open ? undefined : { display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
