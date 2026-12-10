@@ -32,6 +32,30 @@ This file never holds status.
 
 ## Open
 
+### BUG-022 · Version mismatch in production: "New in Konectr 2.1" sheet shows on app 2.2.0 (96)
+- **Logged:** 2026-12-10 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, then delete it here**)
+- **Area:** mobile iOS, production build **2.2.0 (96)** (Settings > About shows "2.2.0 (96)")
+- **Evidence:** two founder screenshots, 10:25-10:26, account "Konectr":
+  1. On opening the app, a sheet: **"NEW IN KONECTR 2.1 · Nothing's gone. A few things moved."** with four items (menu is now You; This Week is on Nearby; Leaderboard is in You > Progress; Learn and feedback are in Help) and **Got it**. Founder circled the version label.
+  2. Settings > About: **2.2.0 (96)**.
+- **What's wrong:**
+  - The "What's new" sheet is **labelled 2.1 while the installed app is 2.2.0**. Either the 2.1 "What moved" sheet is being shown again on 2.2 (its "seen" flag is keyed to something that reset, or it re-shows on every version bump), or the label is hard-coded.
+  - Its copy is **out of date for 2.2**: it says "Leaderboard is in You > Progress", but Settings now has its own **Leaderboard** row; it doesn't mention anything new in 2.2.
+  - Founder has already seen it on 2.1, so it should not appear again.
+- **Expected:**
+  - Version label comes from the running app version (package info), never hard-coded.
+  - A "What's new" sheet shows **once per release that has one**, keyed to that release (e.g. `whats_new_seen = 2.2.0`); no release notes -> no sheet. Users who already saw 2.1's sheet never see it again.
+  - Copy for 2.2 reflects 2.2 (or no sheet at all if there is nothing user-facing to announce).
+  - Check the same on Android, the store "What's New" text, and the web/console if they print a version.
+- **Also check (same release hygiene):** build number and version match across App Store Connect, Play Console, Settings > About, analytics `app_version`, and the force-update / min-version check, so 2.2.0 (96) isn't treated as 2.1 anywhere.
+- **Acceptance:**
+  - [ ] Sheet label = actual app version; content written for that version (or no sheet).
+  - [ ] Shown once per version; never re-shown after "Got it"; fresh install of 2.2 doesn't show 2.1's sheet.
+  - [ ] Leaderboard location described correctly (or remove the duplicate entry point).
+  - [ ] Version shown in Settings, analytics and min-version logic all agree.
+- **Severity:** P1 (live in production; looks sloppy on every user's first open)
+- **Status:** Open
+
 ### BUG-010 · Nearby > Your plans: option to pin an activity when a day has several (feature request)
 - **Logged:** 2026-10-02
 - **Area:** mobile iOS (dark mode, seen 7:47)
