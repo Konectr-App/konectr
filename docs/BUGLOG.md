@@ -31,6 +31,26 @@ This file never holds status.
 
 ## Open
 
+### BUG-021 · "This week near you" cards show a blank grey avatar; the plan page shows the person's photo (check before build 97 submission)
+- **Logged:** 2026-12-10 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, must be checked before build 97 is submitted, then delete it here**)
+- **Area:** mobile iOS, Nearby > "This week near you" sheet vs plan page
+- **Evidence:** two founder screenshots, 8:05:
+  1. "This week near you" sheet: **"Saturday Christmas Potluck @ Dua Sentral Residence, KL"** (SAT 12, 7-9 PM) with "someone from your circle is in" and **"1 in · 7 spots left"** -- the face is an **empty grey circle** (founder circled it). The other card, "BTS IN KL, FOR NON TICKET OWNER..." (FRI 11, Go-Kart BTSKL), "1 in · 4 spots left", also shows an empty grey circle.
+  2. Tapping the potluck card opens the plan page: **Who's going · 1 of 8 = Pat**, with Pat's **real photo** (founder circled it).
+- **Bug:** the same person (Pat, who is in the founder's Circle) shows as a photo on the plan page and as a blank placeholder on the card. The card never loads a face, an avatar "look", or even initials.
+- **Expected:**
+  - The card's face stack follows the **same visibility rule as the plan page** (the Two faces / photo privacy rule, #171 / #278 / #758): real photo where the viewer may see it, otherwise the person's avatar look, otherwise initials. **Never a blank grey circle.**
+  - Same face on every surface for the same viewer and person (card, plan page, Your week rows, map preview, chat).
+  - Counts include web RSVPs (see BUG-011).
+- **Likely causes:** the card query doesn't return the participant's photo/look fields, or the card widget renders a placeholder before the image loads and never swaps; or the card uses a different (stricter) visibility check than the plan page.
+- **Also seen (minor):** plan page title repeats the venue: "Saturday Christmas Potluck @ Dua Sentral Residence, KL · Dua Sentral Residence Tower". When the title already contains the venue, don't append it again.
+- **Acceptance:**
+  - [ ] Card face stack shows photo / look / initials per the shared rule; no empty circles.
+  - [ ] Card and plan page show the same face for the same viewer (test: Circle member, plan-mate, stranger, web guest).
+  - [ ] Checked on device on the build 97 candidate before submission.
+- **Severity:** P1 -- **must be checked before build 97 is submitted** (founder, 2026-12-10)
+- **Status:** Open
+
 ### BUG-020 · Plan page is one long scroll: the full note pushes everything else down (must ship in build 99)
 - **Logged:** 2026-12-09 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, release blocker for build 99, then delete it here**)
 - **Area:** mobile iOS, plan page (founder's own plan)
