@@ -552,7 +552,7 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
                   Get reminded, see who&apos;s coming, and keep chatting in the app
                 </p>
                 <StoreCTAs platform={platform} />
-                {platform !== 'android' && <OpenInApp deepLink={deepLink} />}
+                <OpenInApp deepLink={deepLink} />
               </div>
               {/* Claim code — quiet fallback */}
               <div className="text-center">
@@ -617,7 +617,7 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
       creatorLinkHref={creatorLink?.href}
       onCreatorLinkClick={creatorLink?.onClick}
       isFull={isFull}
-      openInAppHref={platform !== 'android' ? deepLink : undefined}
+      openInAppHref={deepLink}
       fullSlot={
         <div className="text-center">
           <p className="text-[14px] text-[#616161] mb-3">This one&apos;s full — grab another that fits.</p>
