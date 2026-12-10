@@ -4,46 +4,17 @@
 import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { after } from 'next/server';
-import { getActivityByShareCode, getIndexablePlans, getUpcomingPublicPlans, type SharedActivity } from '@/lib/supabase';
+import { getActivityByShareCode, getIndexablePlans, getUpcomingPublicPlans } from '@/lib/supabase';
 import { recordShareLinkView } from '@/lib/shareLinkTelemetry';
 import { isLateWithdrawal } from '@/lib/datetime';
 import ActivityRsvpPage from './ActivityRsvpPage';
 import { buildShareMetadata } from './shareMetadata';
+import { eventJsonLd } from './eventJsonLd';
 import { isPlanOver } from './planStatus';
 
 type Props = {
   params: Promise<{ code: string }>;
 };
-
-// schema.org Event so search and AI answer engines can cite the plan. Plan
-// facts only: no starter name, photo or coordinates (plans, never people).
-function eventJsonLd(activity: SharedActivity, code: string) {
-  const url = `https://konectr.app/a/${code}`;
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Event',
-    name: activity.title,
-    ...(activity.details ? { description: activity.details } : {}),
-    startDate: activity.start_time,
-    endDate: activity.end_time,
-    eventStatus: 'https://schema.org/EventScheduled',
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    location: {
-      '@type': 'Place',
-      name: activity.venue_name,
-      address: { '@type': 'PostalAddress', addressCountry: 'MY' },
-    },
-    offers: {
-      '@type': 'Offer',
-      url,
-      price: 0,
-      priceCurrency: 'MYR',
-      availability: 'https://schema.org/InStock',
-    },
-    organizer: { '@type': 'Organization', name: 'Konectr', url: 'https://konectr.app' },
-    url,
-  };
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
@@ -86,7 +57,7 @@ export default async function ActivityPreviewPage({ params }: Props) {
       {indexable && activity && (
         <script
           type="application/ld+json"
-          // Title/details are user-written: escape `<` so they can't close the tag.
+          // The title is user-written: escape `<` so it can't close the tag.
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(eventJsonLd(activity, code)).replace(/</g, '\\u003c'),
           }}
