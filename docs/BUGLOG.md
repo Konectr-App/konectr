@@ -32,6 +32,29 @@ This file never holds status.
 
 ## Open
 
+### BUG-023 · Same person counted twice: web RSVP + later app signup with the same email
+- **Logged:** 2026-12-11 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, then delete it here**)
+- **Area:** web `/a/[code]` RSVP + app sign-up + plan headcount (backend)
+- **What happened (founder):** a person RSVP'd to a plan on the web with their email; later downloaded the app and signed up with the **same email**; the plan now counts **2** for that one person.
+- **Likely cause:** a web RSVP lives in `web_rsvps`; an app member's place lives in `activity_participants`. Nothing links them when the person signs up in the app (the web "claim code" flow only works if they use it: prod showed 99 web RSVPs -> 2 claimed in Sept). The headcount adds both tables, so the person appears twice (often once as initials, once as their profile). Joining the plan again in the app adds a second seat.
+- **Expected:**
+  1. **On app sign-up / first open**, find active web RSVPs with the same **email or phone** (phone is required on web RSVP) and ask: "You said you're in for Paintball on Sat 19 Dec (on the web). That's you?" [Yes, link it] [No]. Yes = convert the web RSVP into the app participation (one seat, keep the join time), mark the web RSVP `claimed`.
+     - Ask, don't auto-merge: the web email/phone isn't verified, so someone could RSVP with another person's details.
+  2. **Join button in the app** on a plan where a matching web RSVP exists: claim it instead of adding a second seat.
+  3. **Headcount de-duplicates** (count a person once across both tables) and the face stack shows one face.
+  4. **Web page** after claiming: shows "You're in via the app".
+  5. **Clean-up:** read-only count on prod of plans where the same email/phone appears in both tables; fix them (migration shown before applying).
+- **Acceptance:**
+  - [ ] Repro: web RSVP -> app sign-up same email -> plan shows 1, not 2.
+  - [ ] Same with phone match; with "No" the seats stay separate.
+  - [ ] Join in app with an existing web RSVP claims it; no second seat.
+  - [ ] Spots left, Who's going, Confirm meetups (#440) and the web page all count one person.
+  - [ ] Existing duplicates found and fixed.
+  - [ ] Analytics: web_rsvp_claimed {via: signup_prompt|join} (#473).
+- **Related:** BUG-011 (web RSVPs not shown on Your week rows), BUG-021 (avatars), #653 (web guests' emails readable via API), #440.
+- **Severity:** P1 (wrong headcounts, spots and confirmations on every shared plan)
+- **Status:** Open
+
 ### BUG-022 · Version mismatch in production: "New in Konectr 2.1" sheet shows on app 2.2.0 (96)
 - **Logged:** 2026-12-10 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, then delete it here**)
 - **Area:** mobile iOS, production build **2.2.0 (96)** (Settings > About shows "2.2.0 (96)")
