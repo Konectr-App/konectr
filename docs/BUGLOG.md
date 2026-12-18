@@ -32,6 +32,49 @@ This file never holds status.
 
 ## Open
 
+### BUG-024 · Feature idea: "Side Quest" spin wheel -- spin, land on a place you haven't tried, go solo or with people, check in for points
+- **Logged:** 2026-12-18 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, label feature + decision, then delete it here**)
+- **Area:** mobile, new entry point near Pulse (Explore / Nearby); venues, check-in, points
+- **Founder's words (verbatim):** "It's basically like roll the wheel kind of suggestion where ... they click on that and it rolls to a certain venue that they have to try. It's like random, and there can be other two people also, so that feature can be with someone or without someone, and when they complete it they get additional points as well. So it's basically roulette ... when I wake up today and I was like, you know what, I haven't tried this cafe, or I haven't tried this particular thing, and I roll it like a spinning wheel, and then it stops at a particular cafe that I have to go to, and it can have two options, whether with someone or without someone, and if they go by themselves also, it gets counted and they can actually sign in, check in at that hub or whatnot ... like a solo or with people kind of adventure, like a side quest kind of thing ... Right now we have Pulse, but that's mostly for with people ... I don't know how we're gonna incorporate that."
+
+**How it differs from Pulse**
+- **Pulse** = put me into an existing plan with people.
+- **Side Quest** = pick me a *place* I haven't been; I decide solo or with people. Venue-first, not people-first.
+
+**Proposed flow (draft, for a design board first)**
+1. **Spin**: a wheel (or card shuffle) of ~6-8 nearby venues the user **hasn't checked in at**, filtered by an optional mood chip (Cafe, Food, Active, Outdoors, Culture) and open now / today. Wheel lands on one: name, photo, distance, why ("New to you · 1.2 km · open till 10 PM").
+2. **Choose**: **Go solo** or **Bring people**.
+   - Solo: becomes a private "quest" with a time window (today).
+   - Bring people: turns into a normal plan at that venue (create sheet pre-filled), so Circle broadcast (#745), +1 (#738) and Pulse can fill it. Up to 2 others, per the founder's idea, or the normal plan size.
+3. **Check in at the venue**: location check (within ~100 m, during the window) -> "Quest complete" + points + the venue added to the user's map / "places tried". With people, the existing meetup confirmation also applies.
+4. **Re-spin**: 1 free re-spin per day so it stays a game, not a list.
+
+**Rules to keep it healthy**
+- Points **only on verified check-in** at the venue, never for spinning or opening the app (Daily check-in was retired for that reason, #512). Daily cap on quest points.
+- Server grants the points (members must not be able to mint XP; see #654 / #244).
+- Location used only at check-in, rounded, not stored as a trail.
+- Solo quests stay private by default; optional "share that I tried it" later.
+- If partner venues are weighted in the wheel, label it ("Partner") -- no hidden promotion.
+
+**Why it fits**
+- Gives a reason to go out on days with no plan, builds the habit, and every solo quest can become a plan with one tap.
+- Drives venue discovery (useful for venue partners later, cf. venue interviews).
+- Reuses: venues table, map pins (#782), plan creation, meetup confirmation, badges ("Explorer: 10 new places").
+
+**Decisions (founder)**
+- [ ] Name: Side Quest / Spin / Roulette.
+- [ ] Where it lives: Explore next to Pulse (recommended), or Nearby.
+- [ ] Solo counts for points/streaks the same as group, or less?
+- [ ] "With someone": up to 2 others (founder's example) or the normal plan size?
+- [ ] Partner-venue weighting: yes (labelled) / no.
+
+**Acceptance (once decided)**
+- [ ] Board approved before build.
+- [ ] Spin shows only untried, open, nearby venues; re-spin limit works.
+- [ ] Solo quest + check-in within radius/time grants points once (server-side); group path creates a normal plan.
+- [ ] Analytics: quest_spin, quest_accept {solo|group}, quest_checkin, quest_points (#473).
+- **Status:** Open (idea, needs design + decisions)
+
 ### BUG-023 · Same person counted twice: web RSVP + later app signup with the same email
 - **Logged:** 2026-12-11 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, then delete it here**)
 - **Area:** web `/a/[code]` RSVP + app sign-up + plan headcount (backend)
