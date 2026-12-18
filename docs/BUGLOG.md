@@ -62,18 +62,25 @@ This file never holds status.
 - Reuses: venues table, map pins (#782), plan creation, meetup confirmation, badges ("Explorer: 10 new places").
 
 **Decisions (founder)**
-- [ ] Name: Side Quest / Spin / Roulette.
-- [ ] Where it lives: Explore next to Pulse (recommended), or Nearby.
-- [ ] Solo counts for points/streaks the same as group, or less?
-- [ ] "With someone": up to 2 others (founder's example) or the normal plan size?
-- [ ] Partner-venue weighting: yes (labelled) / no.
+- [x] Name, location, group size, partner weighting: decided (below).
+- [ ] Solo vs group points: open, to discuss.
+
+**Founder decisions (2026-12-18)**
+1. **Name: Side Quest.**
+2. **Lives in Explore**, next to Pulse.
+3. **Solo vs group points: to be discussed.** Side Quest also gets **its own special badges** (e.g. first quest, 5 / 10 / 25 new places, first solo, first with friends) -- propose the set on the design board.
+4. **Group size: up to 2 others** -- a quest is you alone, you + 1, or you + 2. Never more.
+5. **Partner venues always get higher preference on the wheel, as long as the user (and the people they're bringing) haven't visited them yet.** Already-visited partner venues get no boost. Keep the "Partner" label visible.
+6. **Design board approved before any code.**
 
 **Acceptance (once decided)**
-- [ ] Board approved before build.
+- [ ] Board approved before build (includes the badge set and the points proposal).
+- [ ] Group quest capped at 3 people total (you + up to 2).
+- [ ] Partner boost applies only to venues none of the quest's members have checked in at; partner label shown.
 - [ ] Spin shows only untried, open, nearby venues; re-spin limit works.
 - [ ] Solo quest + check-in within radius/time grants points once (server-side); group path creates a normal plan.
 - [ ] Analytics: quest_spin, quest_accept {solo|group}, quest_checkin, quest_points (#473).
-- **Status:** Open (idea, needs design + decisions)
+- **Status:** Open (decided except points; design board next)
 
 ### BUG-023 · Same person counted twice: web RSVP + later app signup with the same email
 - **Logged:** 2026-12-11 (GitHub issues unreachable from the capture session; **move this to a GitHub issue in Konectr-App/konectr-mvp, P1, then delete it here**)
