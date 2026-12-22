@@ -1,0 +1,105 @@
+{
+  "promises": [
+    {
+      "id": "activities-58",
+      "texts": [
+        "58 activities in the app",
+        "Pick from 58 activities, from running to karaoke",
+        "Pick from 58 activities, from running and badminton"
+      ]
+    },
+    {
+      "id": "group-size",
+      "texts": [
+        "Small groups of 2 to 5",
+        "Up to 20 with a Captain or Originals badge.",
+        "Members with the Captain or Originals badge can open plans of up to 20."
+      ]
+    },
+    {
+      "id": "women-only-join",
+      "texts": [
+        "Only members whose profile gender is Woman can join, and the exact place and time stay hidden until you're in."
+      ]
+    },
+    {
+      "id": "women-only-remove",
+      "texts": [
+        "Whoever started the plan can remove someone who isn't a woman"
+      ]
+    },
+    {
+      "id": "app-lock",
+      "texts": [
+        "Lock Konectr with Face ID, Touch ID or your fingerprint"
+      ]
+    },
+    {
+      "id": "live-location-15-min",
+      "texts": [
+        "a one-time pin, or a live location for up to 15 minutes"
+      ]
+    },
+    {
+      "id": "pulse-70-percent",
+      "texts": [
+        "your profile needs to be at least 70% complete"
+      ]
+    },
+    {
+      "id": "chat-open-48h",
+      "texts": [
+        "The group chat stays open for 48 hours after the end time"
+      ]
+    },
+    {
+      "id": "tiers",
+      "texts": [
+        "Basic (0), Bronze (10), Silver (50), Gold (100), Platinum (200), and Legendary (300)"
+      ]
+    },
+    {
+      "id": "streak-shield",
+      "texts": [
+        "A Streak Shield covers one missed day"
+      ]
+    },
+    {
+      "id": "three-strikes",
+      "texts": [
+        "3 reports = warning. 6 = suspension. 9 = six-month ban."
+      ]
+    },
+    {
+      "id": "late-withdrawal-3h",
+      "texts": [
+        "Within 3 hours of start time, the group is notified right away"
+      ]
+    },
+    {
+      "id": "referral-xp",
+      "texts": [
+        "when they sign up through your link, both of you earn XP"
+      ]
+    },
+    {
+      "id": "phone-never-shared",
+      "texts": [
+        "your phone number is never shared",
+        "Your full name, phone and email are never shared"
+      ]
+    },
+    {
+      "id": "free-core",
+      "texts": [
+        "Starting and joining plans, finding people, chat, Pulse and safety stay free, always."
+      ]
+    },
+    {
+      "id": "web-rsvp-no-app",
+      "texts": [
+        "Anyone can RSVP there with just an email, no app install"
+      ]
+    }
+  ]
+}

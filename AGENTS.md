@@ -10,6 +10,7 @@ It shares one live Supabase database with the Konectr app, so a change here can 
 4. Work items are GitHub Issues in `Konectr-App/konectr-mvp`, for all repos. Branch → PR → green CI (`web-ci`) → squash merge. Never push to `main`: Vercel deploys it.
 5. Ask Dev (the founder) before committing, and before changing any text or screen people see.
 6. Say what you verified and what you did not.
+7. What the site says must be true in the live app. CI (`promises`) asks for a `Promise checked:` line in the PR body when English copy changes: `scripts/check-promises.mjs`.
 
 ```bash
 npm ci
