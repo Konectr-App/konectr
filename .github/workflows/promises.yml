@@ -1,0 +1,34 @@
+name: promises
+
+# What the site says must match what the app does: scripts/check-promises.mjs.
+# `edited` re-runs it when the answer is added to the PR body.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promises-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  promises:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the site's promises
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: node scripts/check-promises.mjs --base "origin/$BASE_REF"
