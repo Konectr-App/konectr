@@ -10,7 +10,7 @@ import {
   getPublicActivitiesByTag,
 } from '@/lib/supabase';
 import { klWallClock } from '@/lib/datetime';
-import { SHARE_OG_IMAGE } from '@/lib/metadata';
+import { APP_STORE_ID, SHARE_OG_IMAGE } from '@/lib/metadata';
 import HyroxContent from './HyroxContent';
 
 // ISR: gym directory + upcoming sessions are slow-moving. 5-minute revalidation
@@ -39,28 +39,39 @@ function daysUntilEvent(eventStartIso: string): number {
   return Math.max(0, Math.round(ms / (24 * 60 * 60 * 1000)));
 }
 
+// Once the race weekend is over the page drops the race and stays up as a gym and
+// training-partner directory, until a new `campaigns` row takes its place.
+function isRaceOver(eventEndIso: string): boolean {
+  return Date.now() > new Date(eventEndIso).getTime();
+}
+
+const PAGE_URL = 'https://konectr.app/hyrox';
+
 export async function generateMetadata(): Promise<Metadata> {
   const campaign = await getCampaign();
   if (!campaign) return {};
 
-  const title = `${campaign.short_label} Training Partners & Gyms in ${campaign.country ?? 'Malaysia'} | Konectr`;
+  const country = campaign.country ?? 'Malaysia';
+  const raceOver = isRaceOver(campaign.event_end);
+  const label = raceOver ? 'HYROX' : campaign.short_label;
+  const title = `${label} Training Partners & Gyms in ${country} | Konectr`;
   const description =
-    `Training for ${campaign.sponsor ? `${campaign.sponsor} ` : ''}${campaign.race_name} (${campaign.date_label})? ` +
-    `Find HYROX certified and HYROX-style gyms across ${campaign.country ?? 'Malaysia'}, and join live training ` +
-    `sessions near you on Konectr. Don't train alone.`;
-  const ogTitle = `${campaign.short_label} — Find Your Training Partner | Konectr`;
+    `Training for ${raceOver ? 'HYROX' : `${campaign.race_name} (${campaign.date_label})`}? ` +
+    `Find HYROX certified and HYROX-style gyms in ${country}, and people to train with.`;
+  const ogTitle = `${label} — Find Your Training Partner | Konectr`;
 
   return {
     title,
     description,
     alternates: {
-      canonical: 'https://konectr.app/hyrox',
+      canonical: PAGE_URL,
     },
+    itunes: { appId: APP_STORE_ID },
     openGraph: {
       title: ogTitle,
       description,
       type: 'website',
-      url: 'https://konectr.app/hyrox',
+      url: PAGE_URL,
       // Absolute URL on purpose: this route is outside the [locale] layout
       // that sets metadataBase, and chat apps drop relative og:images.
       images: [SHARE_OG_IMAGE],
@@ -83,13 +94,30 @@ export default async function HyroxPage() {
     getVenuesByTag(campaign.style_tag ?? 'hyrox-style'),
   ]);
 
+  // Outside [locale], so none of the site-wide structured data reaches this page.
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Konectr', item: 'https://konectr.app/en' },
+      { '@type': 'ListItem', position: 2, name: 'HYROX training partners and gyms', item: PAGE_URL },
+    ],
+  };
+
   return (
+    <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+    />
     <HyroxContent
       campaign={campaign}
+      raceOver={isRaceOver(campaign.event_end)}
       countdownDays={daysUntilEvent(campaign.event_start)}
       sessions={sessions}
       certifiedGyms={certifiedGyms}
       styleGyms={styleGyms}
     />
+    </>
   );
 }

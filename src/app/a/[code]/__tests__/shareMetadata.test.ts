@@ -25,7 +25,7 @@ import { REDACTED_SHARE_ROW, MIXED_SHARE_ROW } from '@/lib/__tests__/fixtures/wo
 
 // generateMetadata's activity branch as it stood on origin/main before PF-46
 // (src/app/a/[code]/page.tsx @ 9326f6b), copied verbatim. The mixed-plan
-// output must not move by a byte.
+// preview card must not move by a byte; <title> gained the venue in Dec 2026.
 function legacyMetadata(activity: SharedActivity, code: string): Metadata {
   const venueName = activity.venue_name || 'TBD';
   const spotsLeft = Math.max(0, activity.max_participants - Number(activity.current_participants));
@@ -35,7 +35,7 @@ function legacyMetadata(activity: SharedActivity, code: string): Metadata {
   const richDescription = `${formatWeekdayDate(activity.start_time!)}, ${formatTime(activity.start_time!)} at ${venueName} · ${spotsText} · Join ${activity.creator_name} on Konectr`;
 
   return {
-    title: `${activity.title} - Join on Konectr`,
+    title: `${activity.title}${activity.venue_name ? ` at ${activity.venue_name}` : ''} - Join on Konectr`,
     description: richDescription,
     alternates: {
       canonical: `https://konectr.app/a/${code}`,
@@ -67,6 +67,15 @@ describe('buildShareMetadata — mixed plans unchanged', () => {
 
   it.each(variants)('%s', (_label, activity) => {
     expect(buildShareMetadata(activity, 'ABC123')).toEqual(legacyMetadata(activity, 'ABC123'));
+  });
+});
+
+describe('buildShareMetadata — venue in the page title', () => {
+  it('is not repeated when the title already names it', () => {
+    const plan = { ...MIXED_SHARE_ROW, title: 'Coffee at kenny hills bakers' };
+    expect(buildShareMetadata(plan, 'ABC123').title).toBe(
+      'Coffee at kenny hills bakers - Join on Konectr',
+    );
   });
 });
 

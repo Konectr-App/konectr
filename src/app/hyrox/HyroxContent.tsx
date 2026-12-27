@@ -90,12 +90,14 @@ function SessionCard({ session }: { session: CampaignActivity }) {
 // ---------------------------------------------------------------------------
 export default function HyroxContent({
   campaign,
+  raceOver,
   countdownDays,
   sessions,
   certifiedGyms,
   styleGyms,
 }: {
   campaign: Campaign;
+  raceOver: boolean;
   countdownDays: number;
   sessions: CampaignActivity[];
   certifiedGyms: CampaignVenue[];
@@ -121,11 +123,13 @@ export default function HyroxContent({
           </a>
 
           <h1 className="mt-5 font-[family-name:var(--font-heading)] font-black text-[30px] sm:text-[34px] leading-[1.08] -tracking-[0.02em] text-white">
-            Training for {campaign.race_name}?
+            Training for {raceOver ? 'HYROX' : campaign.race_name}?
           </h1>
-          <p className="mt-2.5 text-[14px] sm:text-[15px] text-white/90 font-semibold">
-            {campaign.date_label} · {campaign.venue_label}
-          </p>
+          {!raceOver && (
+            <p className="mt-2.5 text-[14px] sm:text-[15px] text-white/90 font-semibold">
+              {campaign.date_label} · {campaign.venue_label}
+            </p>
+          )}
 
           {countdownDays > 0 && (
             <div className="mt-5 inline-flex items-baseline gap-2 bg-white/15 backdrop-blur-sm rounded-full pl-3 pr-4 py-2">

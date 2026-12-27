@@ -84,8 +84,15 @@ export function buildShareMetadata(activity: SharedActivity | null, code: string
     : 'At ';
   const richDescription = `${when}${venueName} · ${spotsText} · Join ${activity.creator_name} on Konectr`;
 
+  // People search by venue name, so <title> carries it; the preview card already
+  // has it in the description.
+  const namesVenue =
+    !activity.venue_name ||
+    (activity.title ?? '').toLowerCase().includes(activity.venue_name.toLowerCase());
+  const pageTitle = namesVenue ? activity.title : `${activity.title} at ${activity.venue_name}`;
+
   return {
-    title: `${activity.title} - Join on Konectr`,
+    title: `${pageTitle} - Join on Konectr`,
     description: richDescription,
     alternates: {
       canonical: `https://konectr.app/a/${code}`,
