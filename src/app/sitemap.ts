@@ -19,16 +19,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (posts.length === 0) {
     posts = staticPosts;
   }
-  const now = new Date();
 
-  // Static pages
-  const staticPages = ["", "/about", "/how-it-works", "/safety", "/gamification", "/contact", "/blog", "/faq", "/feedback", "/terms", "/privacy", "/delete-account", "/child-safety"];
+  // The day each page's content last changed. Search engines ignore lastmod when
+  // it moves on every fetch, so update a date here when you edit that page.
+  const staticPages: Record<string, string> = {
+    "": "2026-11-29",
+    "/about": "2026-11-13",
+    "/how-it-works": "2026-12-27",
+    "/safety": "2026-12-27",
+    "/gamification": "2026-11-13",
+    "/contact": "2026-11-13",
+    "/blog": "2026-11-13",
+    "/faq": "2026-12-09",
+    "/feedback": "2026-10-15",
+    "/terms": "2026-11-10",
+    "/privacy": "2026-12-09",
+    "/delete-account": "2026-11-07",
+    "/child-safety": "2026-08-29",
+  };
 
   // Generate entries for all locales and static pages
-  const staticEntries = staticPages.flatMap((page) =>
+  const staticEntries = Object.entries(staticPages).flatMap(([page, changed]) =>
     locales.map((locale) => ({
       url: `${baseUrl}/${locale}${page}`,
-      lastModified: now,
+      lastModified: changed,
       changeFrequency: "weekly" as const,
       priority: page === "" ? 1 : 0.8,
       alternates: {
@@ -40,10 +54,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   // Generate entries for all blog posts across all locales; post dates are
-  // human-formatted strings, so fall back to build time when unparseable.
+  // human-formatted strings, so leave lastmod out when unparseable.
   const blogEntries = posts.flatMap((post) => {
     const parsed = new Date(post.date);
-    const lastModified = isNaN(parsed.getTime()) ? now : parsed;
+    const lastModified = isNaN(parsed.getTime()) ? undefined : parsed;
     return locales.map((locale) => ({
       url: `${baseUrl}/${locale}/blog/${post.slug}`,
       lastModified,
@@ -61,22 +75,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const standaloneEntries = [
     {
       url: `${baseUrl}/hyrox`,
-      lastModified: now,
       changeFrequency: "daily" as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/cookies`,
-      lastModified: now,
+      lastModified: "2026-10-06",
       changeFrequency: "yearly" as const,
       priority: 0.3,
     },
   ];
 
-  // Upcoming public plans, so answer engines can cite a joinable /a/ page.
+  // No lastmod: the feed has no change date. Upcoming public plans, so answer engines can cite a joinable /a/ page.
   const planEntries = (await getIndexablePlans()).map((plan) => ({
     url: `${baseUrl}/a/${plan.share_code}`,
-    lastModified: now,
     changeFrequency: "hourly" as const,
     priority: 0.7,
   }));

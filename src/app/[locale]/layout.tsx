@@ -10,6 +10,7 @@ import { notFound } from "next/navigation";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { APP_STRUCTURED_DATA } from "@/lib/seo";
+import { APP_STORE_ID } from "@/lib/metadata";
 import { brand } from "@/config/brand";
 
 const baseUrl = "https://konectr.app";
@@ -33,6 +34,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Your plan. New people. Nearby. Post a run, a hike or a coffee and people nearby join you.",
     metadataBase: new URL(baseUrl),
+    // Safari's own App Store banner. Not on /a/ plan pages: they have their own app button.
+    itunes: { appId: APP_STORE_ID },
     robots: {
       index: true,
       follow: true,

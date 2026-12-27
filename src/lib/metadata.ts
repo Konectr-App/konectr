@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 import { locales } from "@/i18n/config";
 
 export const BASE_URL = "https://konectr.app";
+export const APP_STORE_ID = "6758149668";
 
 const DEFAULT_OG_IMAGE = {
   url: "/og-image.jpg",
