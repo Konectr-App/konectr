@@ -10,7 +10,7 @@
     "items": {
       "phoneVerified": {
         "title": "Verified Sign-In",
-        "description": "Every member verifies their email with a one-time code before joining. Real people only."
+        "description": "Every new member verifies their email with a one-time code before joining. Real people only."
       },
       "publicVenuesOnly": {
         "title": "Public Venues Only",

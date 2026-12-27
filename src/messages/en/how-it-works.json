@@ -56,7 +56,7 @@
       },
       "verifiedUsers": {
         "title": "Verified Sign-In",
-        "description": "Every member verifies their email with a one-time code"
+        "description": "Every new member verifies their email with a one-time code"
       },
       "noPressure": {
         "title": "No Pressure",

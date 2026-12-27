@@ -189,7 +189,7 @@ export function HowItWorksContent() {
               {
                 icon: "✅",
                 title: "Verified Sign-In",
-                desc: "Every member verifies their email with a one-time code",
+                desc: "Every new member verifies their email with a one-time code",
               },
               {
                 icon: "🚀",
