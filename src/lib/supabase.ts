@@ -38,6 +38,9 @@ export interface SharedActivity {
   creator_photo_url: string | null;
   women_only: boolean;
   redacted: boolean;
+  /** The starter says yes or no to each person, in the app only (Konectr-App/konectr-mvp#1140). Missing until the
+   *  RPC returns it, which reads as false. */
+  invite_only?: boolean;
   /** "Saturday evening" in KL time. Set on every row, redacted or not. */
   day_part: string | null;
   /** The plan's city (`user_availability.city`); null on most plans. */
@@ -178,6 +181,7 @@ export interface WebGuestPlan extends UnlockedPlan {
   share_code: string;
   title: string | null;
   women_only: boolean;
+  invite_only?: boolean;
 }
 
 /** Throws on an RPC error, so callers can tell "no access" (null) from an outage. */

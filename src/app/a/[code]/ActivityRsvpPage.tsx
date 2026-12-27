@@ -617,6 +617,7 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
       creatorLinkHref={creatorLink?.href}
       onCreatorLinkClick={creatorLink?.onClick}
       isFull={isFull}
+      inviteOnly={activity.invite_only === true}
       openInAppHref={deepLink}
       fullSlot={
         <div className="text-center">

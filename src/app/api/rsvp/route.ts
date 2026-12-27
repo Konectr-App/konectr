@@ -165,6 +165,10 @@ export async function POST(request: NextRequest) {
         { status: 409 }
       );
     }
+    // konectr-mvp#1140: an invite-only plan takes asks, in the app only.
+    if (message.includes('Ask in the Konectr app')) {
+      return NextResponse.json({ error: 'Ask in the Konectr app' }, { status: 403 });
+    }
     if (message.includes('Activity is full')) {
       return NextResponse.json({ error: 'This activity is full' }, { status: 409 });
     }

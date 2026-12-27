@@ -536,6 +536,19 @@ describe('POST /api/rsvp', () => {
       }
     });
 
+    it('maps an invite-only refusal to 403 with the line that says where to ask (#1140)', async () => {
+      mockGetActivityByShareCode.mockResolvedValue(REDACTED_SHARE_ROW);
+      mockCreateWebRsvp.mockRejectedValue(new Error('Ask in the Konectr app'));
+
+      const res = await POST(makeRequest(
+        { share_code: 'K7Q2WXYZ', guest_name: 'Aisha', ...VALID_IDENTITY },
+        { 'x-forwarded-for': '1.2.3.4' }
+      ));
+
+      expect(res.status).toBe(403);
+      expect((await res.json()).error).toBe('Ask in the Konectr app');
+    });
+
     it('maps women_only_attestation_required to 400 with checkbox copy', async () => {
       mockGetActivityByShareCode.mockResolvedValue(REDACTED_SHARE_ROW);
       mockCreateWebRsvp.mockRejectedValue(new Error('women_only_attestation_required'));
