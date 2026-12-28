@@ -77,6 +77,8 @@ export interface ClaimScreenProps {
   /** When full: replaces the form (e.g. "this one's full" + beta CTA). */
   isFull?: boolean;
   fullSlot?: ReactNode;
+  /** Invite-only plan (konectr-mvp#1140): asking happens in the app, so there is no web RSVP form. */
+  inviteOnly?: boolean;
   /** Store CTA, rendered above the form; the web RSVP is the fallback below it. */
   appCta?: ReactNode;
   /** Deep-link for existing app users; hidden when absent. */
@@ -160,6 +162,16 @@ export default function ClaimScreen(p: ClaimScreenProps) {
 
       {p.isFull ? (
         <div className="mt-6">{p.fullSlot}</div>
+      ) : p.inviteOnly ? (
+        <div className="mt-6">
+          <a
+            href={p.openInAppHref}
+            className="block w-full text-center rounded-[15px] py-[17px] mb-4 font-[family-name:var(--font-heading)] font-black text-[17px] text-[#1F1F1F] bg-[#FF774D] hover:bg-[#E6693F] active:scale-[0.98] transition-all shadow-[0_18px_40px_-12px_rgba(255,119,77,0.38)]"
+          >
+            Ask in the app
+          </a>
+          {p.appCta}
+        </div>
       ) : (
         <>
           {p.appCta && (
