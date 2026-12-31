@@ -79,6 +79,8 @@ export interface ClaimScreenProps {
   fullSlot?: ReactNode;
   /** Invite-only plan (konectr-mvp#1140): asking happens in the app, so there is no web RSVP form. */
   inviteOnly?: boolean;
+  /** Opened through a guest's "Bring a friend" link (konectr-mvp#1230). Never says whose. */
+  invitedByFriend?: boolean;
   /** Store CTA, rendered above the form; the web RSVP is the fallback below it. */
   appCta?: ReactNode;
   /** Deep-link for existing app users; hidden when absent. */
@@ -103,7 +105,7 @@ export default function ClaimScreen(p: ClaimScreenProps) {
   };
 
   return (
-    <RsvpLayout vibe={p.vibe} photo={p.photo} venueName={p.heading || p.venueName} womenOnly={p.womenOnly} viewer={p.viewer}>
+    <RsvpLayout vibe={p.vibe} photo={p.photo} venueName={p.heading || p.venueName} posterKicker={p.invitedByFriend ? 'A friend invited you' : undefined} womenOnly={p.womenOnly} viewer={p.viewer}>
       {p.locked ? (
         <>
           <LockedWhenWhereTiles dayPart={p.locked.dayPart} area={p.locked.area} />

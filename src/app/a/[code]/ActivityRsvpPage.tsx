@@ -32,6 +32,9 @@ import {
   storeUserProfile,
   type StoredRsvp,
 } from '@/lib/rsvpStorage';
+import {
+  canBringFriend, friendTokenFor, friendUrl, friendUtm, readFriendToken, withoutFriendToken,
+} from '@/lib/friendLink';
 import { countryCodes } from './countryCodes';
 import StoreCTAs from '@/components/StoreCTAs';
 import WebChatPanel from './WebChatPanel';
@@ -105,9 +108,16 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
   // (the server-side prop can't: the share payload has no start_time).
   const [unlockedIsLate, setUnlockedIsLate] = useState<boolean | null>(null);
 
+  // konectr-mvp#1230: the friend link this visitor opened, and the one this
+  // guest can send (null = no button).
+  const [invitedBy, setInvitedBy] = useState<string | null>(null);
+  const [myFriendToken, setMyFriendToken] = useState<string | null>(null);
+  const [friendLinkCopied, setFriendLinkCopied] = useState(false);
+
   // Detect platform on mount (SSR-safe)
   useEffect(() => {
     setPlatform(detectPlatform());
+    setInvitedBy(readFriendToken(window.location.search));
   }, []);
 
   // Email links carry ?v=<token>. Verify client-side (link scanners mostly GET
@@ -206,6 +216,20 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
     return () => clearInterval(id);
   }, [activity]);
 
+  // The guest's own friend link, made on this device from their credential.
+  const guestToken = storedRsvp?.guestToken;
+  const friendPlanStart = activity?.start_time ?? unlocked?.start_time ?? null;
+  const friendPlanInviteOnly = activity?.invite_only === true;
+  useEffect(() => {
+    let live = true;
+    const allowed = !!guestToken && canBringFriend(
+      { startTime: friendPlanStart, inviteOnly: friendPlanInviteOnly }, Date.now());
+    (allowed ? friendTokenFor(guestToken) : Promise.resolve(null))
+      .then((token) => { if (live) setMyFriendToken(token); })
+      .catch(() => { if (live) setMyFriendToken(null); }); // no Web Crypto: no button
+    return () => { live = false; };
+  }, [guestToken, friendPlanStart, friendPlanInviteOnly]);
+
   const handleRsvp = useCallback(async () => {
     if (!guestName.trim() || !isValidEmail(email) || !activity) return;
     if (activity.women_only && !attested) return;
@@ -230,7 +254,7 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
       const res = await fetch('/api/rsvp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...body, ...getUtmFields() }),
+        body: JSON.stringify({ ...body, ...getUtmFields(), ...friendUtm(invitedBy) }),
       });
 
       const data = await res.json();
@@ -240,7 +264,9 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
         setError(data.error || 'Something went wrong');
         return;
       }
-      trackRsvp('web_rsvp_submitted', { share_code: shareCode, has_phone: !!phoneNumber.trim() });
+      trackRsvp('web_rsvp_submitted', {
+        share_code: shareCode, has_phone: !!phoneNumber.trim(), friend_link: !!invitedBy,
+      });
 
       const rsvpData: StoredRsvp = {
         claimToken: data.claim_token,
@@ -274,7 +300,7 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
     } finally {
       setIsSubmitting(false);
     }
-  }, [guestName, email, phoneNumber, countryCode, activity, shareCode, attested]);
+  }, [guestName, email, phoneNumber, countryCode, activity, shareCode, attested, invitedBy]);
 
   const copyClaimCode = useCallback(async () => {
     if (!storedRsvp) return;
@@ -451,7 +477,8 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
   };
   const handleShare = async () => {
     if (typeof window === 'undefined') return;
-    const url = window.location.href;
+    // A friend's token stays with the visit it brought; this guest's shares are their own.
+    const url = withoutFriendToken(window.location.href);
     if (navigator.share) {
       try { await navigator.share({ title: heading, url }); } catch { /* dismissed */ }
     } else {
@@ -460,6 +487,23 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
       // button, which would flash "Copied!" for a copy of something else.
       await copyText(url);
     }
+  };
+
+  // Same share sheet as above, with this guest's own link.
+  const handleBringFriend = async () => {
+    if (!myFriendToken) return;
+    const url = friendUrl(window.location.origin, shareCode, myFriendToken);
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: heading, url });
+        trackRsvp('web_friend_link_shared', { share_code: shareCode, method: 'share_sheet' });
+      } catch { /* dismissed */ }
+      return;
+    }
+    if (!(await copyText(url))) return;
+    trackRsvp('web_friend_link_shared', { share_code: shareCode, method: 'copy' });
+    setFriendLinkCopied(true);
+    setTimeout(() => setFriendLinkCopied(false), 2000);
   };
 
   // Tap the poster to see the whole image (#825). The expand hint and the
@@ -526,6 +570,8 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
           onCreatorLinkClick={creatorLink?.onClick}
           onAddToCalendar={handleAddToCalendar}
           onShare={handleShare}
+          onBringFriend={myFriendToken && !isFull ? handleBringFriend : undefined}
+          friendLinkCopied={friendLinkCopied}
           onWithdraw={() => setCancelPhase('confirming')}
           chat={
             <>
@@ -618,6 +664,7 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
       onCreatorLinkClick={creatorLink?.onClick}
       isFull={isFull}
       inviteOnly={activity.invite_only === true}
+      invitedByFriend={invitedBy !== null}
       openInAppHref={deepLink}
       fullSlot={
         <div className="text-center">

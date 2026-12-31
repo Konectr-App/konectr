@@ -39,6 +39,10 @@ export interface ChattingScreenProps {
   onWithdraw?: () => void;
   onAddToCalendar?: () => void;
   onShare?: () => void;
+  /** "Bring a friend" (konectr-mvp#1230): absent hides the button. */
+  onBringFriend?: () => void;
+  /** Desktop browsers copy the link instead of opening a share sheet. */
+  friendLinkCopied?: boolean;
   /** The Captain's Paid tag ("Paid · RM 25 at the gym"); null on a free plan. */
   paidTag?: string | null;
   /** The Captain's links, already checked by planLinks(). */
@@ -128,6 +132,20 @@ export default function ChattingScreen(p: ChattingScreenProps) {
           </svg>
         </button>
       </div>
+
+      {p.onBringFriend && (
+        <button
+          onClick={p.onBringFriend}
+          className="mt-[14px] w-full min-h-[52px] flex items-center justify-center gap-[9px] rounded-[16px] bg-[#FF774D] text-[#1F1F1F] font-[family-name:var(--font-heading)] font-bold text-[16px] active:scale-[0.98] transition-transform focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#FFC845]"
+        >
+          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M19 8v6M22 11h-6" />
+          </svg>
+          <span aria-live="polite">{p.friendLinkCopied ? 'Link copied' : 'Bring a friend'}</span>
+        </button>
+      )}
 
       {p.purpose && (
         <div className="mt-5">

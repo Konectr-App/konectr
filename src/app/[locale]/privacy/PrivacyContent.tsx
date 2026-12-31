@@ -93,6 +93,8 @@ const sections = [
           "Messages you send to Konectr with Message Konectr",
           // #902 (POLICY, Dev 2026-12-09). Table: person_notes.
           "Private notes you write on someone's profile (optional)",
+          // konectr-mvp#1230 (FRIENDPRIV A, Dev 2026-12-31).
+          "If you join through a friend's link, we record which link you used",
         ],
       },
       {
@@ -423,7 +425,7 @@ export function PrivacyContent() {
       <section className="pt-12 pb-4">
         <div className="max-w-4xl mx-auto px-6">
           <p className="text-muted-foreground text-sm">
-            Last Updated: December 9, 2026 &middot; Effective Date: December 10,
+            Last Updated: January 8, 2027 &middot; Effective Date: December 10,
             2025
           </p>
         </div>
