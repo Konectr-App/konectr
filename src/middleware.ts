@@ -2,17 +2,30 @@
 // Proprietary and confidential.
 
 import createMiddleware from 'next-intl/middleware';
+import { NextResponse, type NextRequest } from 'next/server';
 import { locales, defaultLocale } from './i18n/config';
 
-export default createMiddleware({
+const intl = createMiddleware({
   locales,
   defaultLocale,
   localePrefix: 'always',
   localeDetection: true
 });
 
+export default function middleware(request: NextRequest) {
+  // A mail app's own Unsubscribe button posts to the link in the email (RFC 8058).
+  // A page can't answer a POST, so the API route does.
+  if (request.nextUrl.pathname === '/unsubscribe') {
+    return request.method === 'POST'
+      ? NextResponse.rewrite(new URL(`/api/unsubscribe${request.nextUrl.search}`, request.url))
+      : NextResponse.next();
+  }
+  return intl(request);
+}
+
 export const config = {
   matcher: [
+    '/unsubscribe', // only to send a mail app's POST to the API route
     // Match all pathnames except for
     // - /api routes
     // - /_next (Next.js internals)
