@@ -95,6 +95,19 @@ export async function getActivityByShareCode(shareCode: string): Promise<SharedA
   }
 }
 
+/**
+ * Why a share code gives no plan (konectr-mvp#1219). '21' = a Bar hopping plan, 21 and over: a visitor's age is unknown, so
+ * the server gives no row. Null = anything else, also while the function is not live: the page is then today's "not found".
+ */
+export async function getPlanClosedReason(shareCode: string): Promise<'21' | null> {
+  try {
+    const { data, error } = await supabase.rpc('get_plan_closed_reason', { p_share_code: shareCode });
+    return !error && data === '21' ? '21' : null;
+  } catch {
+    return null;
+  }
+}
+
 // ============================================================================
 // Web RSVP Types & Helpers
 // ============================================================================

@@ -44,6 +44,7 @@ import ChattingScreen from './redesign/ChattingScreen';
 import WithdrawSheet from './redesign/WithdrawSheet';
 import SimpleStateLayout from './redesign/SimpleStateLayout';
 import { isPlanNotHappening, isPlanOver } from './planStatus';
+import { AGE_CLOSED_DESCRIPTION, AGE_CLOSED_TITLE } from './shareMetadata';
 
 // The web RSVP is this site's main conversion; before 2026-09-26 it fired no
 // PostHog event, so share-link → RSVP could not be funnelled. No PII: the share
@@ -66,9 +67,11 @@ interface Props {
   isLate?: boolean;
   // Next joinable public plans, fetched server-side only for ended / not-found.
   upcomingPlans?: UpcomingPlan[];
+  /** '21': the link is a Bar hopping plan, 21 and over (konectr-mvp#1219). */
+  closedReason?: '21' | null;
 }
 
-export default function ActivityRsvpPage({ activity, shareCode, isLate = false, upcomingPlans = [] }: Props) {
+export default function ActivityRsvpPage({ activity, shareCode, isLate = false, upcomingPlans = [], closedReason = null }: Props) {
   const [rsvpState, setRsvpState] = useState<'loading' | 'pre-rsvp' | 'post-rsvp'>('loading');
   const [storedRsvp, setStoredRsvp] = useState<StoredRsvp | null>(null);
   // True only for the session in which the claim was submitted — a refresh
@@ -322,6 +325,19 @@ export default function ActivityRsvpPage({ activity, shareCode, isLate = false, 
   // =============================================
   // Not Found State
   // =============================================
+  if (!activity && closedReason === '21') {
+    return (
+      <SimpleStateLayout
+        emoji="🔒"
+        title={AGE_CLOSED_TITLE}
+        subtitle={AGE_CLOSED_DESCRIPTION}
+        platform={platform}
+        plans={upcomingPlans}
+        openInAppHref={`konectr://activity/${shareCode}`}
+      />
+    );
+  }
+
   if (!activity) {
     return (
       <SimpleStateLayout

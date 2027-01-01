@@ -8,6 +8,7 @@ import type { UpcomingPlan } from '@/lib/supabase';
 import { formatTime, getRelativeDayPhrase } from '@/lib/datetime';
 import StoreCTAs from '@/components/StoreCTAs';
 import Footer from './Footer';
+import OpenInApp from './OpenInApp';
 
 const LOGO_ICON_ORANGE = '/logos/konectr-icon-orange.svg';
 
@@ -31,12 +32,15 @@ export default function SimpleStateLayout({
   subtitle,
   platform,
   plans = [],
+  openInAppHref,
 }: {
   emoji: string;
   title: string;
   subtitle: string;
   platform: Platform | null;
   plans?: UpcomingPlan[];
+  /** Shows "Already have the app? Open in Konectr" under the stores. */
+  openInAppHref?: string;
 }) {
   return (
     <div className="min-h-screen bg-[#FAFAFA] flex flex-col items-center justify-center p-6">
@@ -79,6 +83,7 @@ export default function SimpleStateLayout({
           </ul>
         )}
         <StoreCTAs platform={platform} variant="compact" />
+        {openInAppHref && <OpenInApp deepLink={openInAppHref} />}
       </div>
       <Footer />
     </div>

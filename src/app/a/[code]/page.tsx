@@ -4,7 +4,7 @@
 import { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { after } from 'next/server';
-import { getActivityByShareCode, getIndexablePlans, getUpcomingPublicPlans } from '@/lib/supabase';
+import { getActivityByShareCode, getIndexablePlans, getPlanClosedReason, getUpcomingPublicPlans } from '@/lib/supabase';
 import { recordShareLinkView } from '@/lib/shareLinkTelemetry';
 import { isLateWithdrawal } from '@/lib/datetime';
 import ActivityRsvpPage from './ActivityRsvpPage';
@@ -19,12 +19,14 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
   const activity = await getActivityByShareCode(code);
-  return buildShareMetadata(activity, code);
+  return buildShareMetadata(activity, code, activity ? null : await getPlanClosedReason(code));
 }
 
 export default async function ActivityPreviewPage({ params }: Props) {
   const { code } = await params;
   const activity = await getActivityByShareCode(code);
+
+  const closedReason = activity ? null : await getPlanClosedReason(code);
 
   // FI-41 platform telemetry. Deliberately in the page component, NOT in
   // generateMetadata — Next calls that separately and we would double-count every
@@ -68,6 +70,7 @@ export default async function ActivityPreviewPage({ params }: Props) {
         shareCode={code}
         isLate={isLate}
         upcomingPlans={upcomingPlans}
+        closedReason={closedReason}
       />
     </>
   );
